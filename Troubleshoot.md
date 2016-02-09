@@ -1,7 +1,8 @@
 #Troubleshoot
 
 ## The extension doesn't work in 64 bit mode
-This is a known limitation at the momemt
+The extension now supports 64 bit environments, be sure to pick the right site extension, the one with x64 in the name. 
+![image](https://cloud.githubusercontent.com/assets/3397744/12933194/2c1c8350-cf87-11e5-931a-745106d97f1f.png)
 
 ## No certificates gets installed 
 * Check that you can successfully browse <yoursite>/.well-known/acme-challenge/
