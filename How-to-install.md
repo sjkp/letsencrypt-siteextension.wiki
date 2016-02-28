@@ -6,7 +6,7 @@ I have tried to make installation of Let's encrypt certificate as easy as possib
 * [Create a Service Principal](#create-a-service-principal)
 * [Grant permissions to the Service Principal](#grant-permissions-to-the-service-principal)
 * Install the Lets Encrypt Site Extension
-* Configure the Site Extensions 
+* [Configure the Site Extension](#configure-the-site-extension)
 
 ##Azure App Services Environment Setup
 I'm not gonna go into details on how to create a App Service Environment in Azure, as there are several ways to do so. But I want to point out one important thing. **You need to know if you have the App Hosting Plan in the same resource group as the App Service or you have separate resource groups for the App Service and the App Hosting Plan.** 
@@ -48,7 +48,7 @@ You can create a service principal in many different ways, we will just show how
 
 6. Fill in name of the application, this will also become the name of the service principal, and select **WEB APPLICATION AND/OR WEB API** and click the next button.
 
-     ![name application](https://github.com/Azure/azure-content/blob/master/articles/media/resource-group-create-service-principal-portal/tell-us-about-your-application.png)
+     ![name application](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-service-principal.PNG)
 
 7. Fill in the properties for your app. For **SIGN-ON URL**, provide the URI to a web-site that describes your application. The existence of the web-site is not validated. You can use the url to the web app you want SSL on. 
 For **APP ID URI**, provide the URI that identifies your application. The uniqueness or existence of the endpoint is not validated.
@@ -89,7 +89,33 @@ Your application is now ready and the service principal created on your tenant. 
 * **KEY** - as your client secret/password.
 
 ##Grant permissions to the Service Principal
-Once the service principal has been created it needs "Contribute" Access to the resource groups that contains the App Service Plan and the App Service. If they are in separate resource groups it is important to grant access to both. 
+Once the service principal has been created it needs "Contribute" Access to the resource group(s) that contains the App Service Plan and the App Service. **If they are in separate resource groups it is important to grant access to both.**
 
 You can use the new [azure portal](https://portal.azure.com) to grant access to the service principal.
  
+1. In the portal find the resource group for you App Service and App Service Plan, click the Access button
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/Letsencrypt-grant-access.PNG)
+
+2. Click Add, and select the Role Contributor 
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-grant-contributer.PNG)
+
+3. Now add the service principal user you created earlier to the role, you can find the service principal by searching for the Application Name you used in step 7 of creating the Service Principal. 
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-find-the-serviceprincipal.PNG)
+
+
+##Configure the Site Extension
+With the prerequisites done we can finally get to configure the Site Extension and get SSL certificates for our site. 
+
+The first page of the site contains the following fields that must be provided by you. You can either fill them out from the site extension or you can set the properties as app settings. 
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view1.PNG)
+
+* Tenant - is the tenant name of the Azure AD that the service principal was created in, e.g. yourdomain.onmicrosoft.com
+* SubscriptionId - is the subscription id that the resource groups belongs to. You get the ID from https://portal.azure.com/#blade/Microsoft_Azure_Billing/SubscriptionsBlade 
+* ClientId - is the client id of the application/service principal you created
+* ClientSecret - is the password/key you created for the service principal 
+* ResourceGroupName - is the name of the resource group that the App Service is located in ![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-get-resourcegroup.PNG) 
+* ServicePlanResourceGroupName - is the name of the resource group that the App Service Plan is located in, e.i. if you are hosting everything in the same resource group ServicePlanResourceGroupName should equal ResourceGroupName
+* Update Application Settings - set this to true to save the setting as web application settings, this is required if you didn't already add the settings as web app settings, so the values are available for the renew certificate web job later. 
+
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view2.PNG)
+Once these settings have been filled out click next. 
