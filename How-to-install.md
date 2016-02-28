@@ -104,6 +104,7 @@ You can use the new [azure portal](https://portal.azure.com) to grant access to 
 
 
 ##Configure the Site Extension
+###Step 1
 With the prerequisites done we can finally get to configure the Site Extension and get SSL certificates for our site. 
 
 The first page of the site contains the following fields that must be provided by you. You can either fill them out from the site extension or you can set the properties as app settings. 
@@ -120,3 +121,28 @@ The first page of the site contains the following fields that must be provided b
 ![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view2.PNG)
 
 Once these settings have been filled out click next. 
+
+###Step 2 - Verify Hostnames 
+Before you can request a Let's Encrypt certificate for the web app, you need to register a custom domain name. This screen shows you already registered names, if you don't have any custom domain names registerd you will see the following error.
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view3.PNG) 
+
+To register a custom domain name with an Azure Web App use this guide: https://azure.microsoft.com/en-us/documentation/articles/web-sites-custom-domain-name/ 
+
+Once a domain name is registered you should see something similar to this
+
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view4.PNG)
+
+Now click next.
+
+On the final screen you select which hostnames you want to request certificates for. You also have to provide an email address so, Let's Encrypt can get in touch with you. If you are doing testing you can request the certificate from the staging environment (this will be self-signed certs). In the production enviroment you can only do 5 certificate requests per week, per domain. 
+
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view5.PNG)
+
+Click Request and install certificate and wait a little while the certificate gets requested and installed and assigned to your domain. Once the process is done you get redirect to a view like this
+
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view6.PNG)
+
+If you encounter any problems during the last step, please check the [troubleshoot page](https://github.com/sjkp/letsencrypt-siteextension/wiki/Troubleshoot) and create an issue if you encounter any new problems. 
+
+
+
