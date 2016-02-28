@@ -3,8 +3,8 @@
 I have tried to make installation of Let's encrypt certificate as easy as possible, it is however still a process with several steps (you can skip the steps you are familiar with)
 
 * [Azure App Services Environment Setup](#azure-app-services-environment-setup)
-* [Create a Service Principal](##create-a-service-principal)
-* Grant permissions to the Service Principal 
+* [Create a Service Principal](#create-a-service-principal)
+* [Grant permissions to the Service Principal](#grant-permissions-to-the-service-principal)
 * Install the Lets Encrypt Site Extension
 * Configure the Site Extensions 
 
@@ -87,3 +87,9 @@ Your application is now ready and the service principal created on your tenant. 
 
 * **CLIENT ID** - as your user name.
 * **KEY** - as your client secret/password.
+
+##Grant permissions to the Service Principal
+Once the service principal has been created it needs "Contribute" Access to the resource groups that contains the App Service Plan and the App Service. If they are in separate resource groups it is important to grant access to both. 
+
+You can use the new [azure portal](https://portal.azure.com) to grant access to the service principal.
+ 
