@@ -2,8 +2,8 @@
 
 I have tried to make installation of Let's encrypt certificate as easy as possible, it is however still a process with several steps (you can skip the steps you are familiar with)
 
-* [Azure App Services Environment Setup](#Azure-App-Services-Environment-Setup)
-* [Create a Service Principal](#Create-a-Service-Principal)
+* [Azure App Services Environment Setup](#azure-app-services-environment-setup)
+* [Create a Service Principal](##create-a-service-principal)
 * Grant permissions to the Service Principal 
 * Install the Lets Encrypt Site Extension
 * Configure the Site Extensions 
