@@ -118,4 +118,5 @@ The first page of the site contains the following fields that must be provided b
 * Update Application Settings - set this to true to save the setting as web application settings, this is required if you didn't already add the settings as web app settings, so the values are available for the renew certificate web job later. 
 
 ![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view2.PNG)
+
 Once these settings have been filled out click next. 
