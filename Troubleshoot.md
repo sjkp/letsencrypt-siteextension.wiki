@@ -14,9 +14,23 @@ server to serve the file, but if you are e.g. using Java/PHP/ASP.Net core node.j
 * The challenge file is browsable, but I still don't get any certificates
 Is DNS working for your site? The challenge file should be accessible via the DNS name you are requesting a SSL certificate for. 
 
-
 ## The web jobs does nothing
 The web jobs are only supposed to do something under two circumstances.
 * The extension was just installed and all app settings are correctly setup, then the web job should setup the hostname and request a cerficate for it
 * The existing certificate is about to expire, the continues running web job will 14 days in advance request and install a new certificate. 
 D:\home\SiteExtensions\letsencrypt\config
+
+##Using the Site Extensions with Ghost Blog
+If you are running a ghost blog on Azure Web Apps, Let's Encrypt will not be able to browse the challenge file under well-known. To fix that you can add the following redirect rule to the web.config
+
+```
+<rule name="AcmeContent">
+     <match url=".well-known/acme-challenge/*" />
+     <action type="Rewrite" url="{REQUEST_URI}"/>
+</rule>
+<rule name="StaticContent">
+     <match url="public/*" />
+     <action type="Rewrite" url="{REQUEST_URI}"/>
+ </rule>
+```
+
