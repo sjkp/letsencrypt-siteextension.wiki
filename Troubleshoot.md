@@ -16,8 +16,8 @@ Is DNS working for your site? The challenge file should be accessible via the DN
 
 ## The web jobs does nothing
 The web jobs are only supposed to do something under two circumstances.
-* The extension was just installed and all app settings are correctly setup, then the web job should setup the hostname and request a cerficate for it
-* The existing certificate is about to expire, the continues running web job will 14 days in advance request and install a new certificate. 
+*  **SetupHostNameAndCertificate:** The extension was just installed and all app settings are correctly setup, then the web job should setup the hostname and request a cerficate for it. After the first run a file with the run date will be written to blob storage in letsencrypt/firstrun.job - delete this file if you want to run the job again.
+* **RenewCertificate:** The existing certificate is about to expire, the continues running web job will 14 days in advance request and install a new certificate. 
 D:\home\SiteExtensions\letsencrypt\config
 
 ##Using the Site Extensions with Ghost Blog
@@ -33,4 +33,3 @@ If you are running a ghost blog on Azure Web Apps, Let's Encrypt will not be abl
      <action type="Rewrite" url="{REQUEST_URI}"/>
  </rule>
 ```
-
