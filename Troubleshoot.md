@@ -33,3 +33,6 @@ If you are running a ghost blog on Azure Web Apps, Let's Encrypt will not be abl
      <action type="Rewrite" url="{REQUEST_URI}"/>
  </rule>
 ```
+
+##Lets Encrypts Servers doesn't answer
+https://letsencrypt.status.io/ 
