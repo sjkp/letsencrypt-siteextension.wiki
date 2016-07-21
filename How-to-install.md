@@ -16,7 +16,10 @@ This is important, because certificates are installed on the App Hosting Plan bu
 ##Create a Service Principal 
 A service principal is a Azure AD entry that can be used for unattended access to Azure resources. You can consider it  service account. You need a service principal with Access to your Resource Group(s) in order for the Let's Encrypt site extension to renew your certificate without manual involvement once they expire. The service principal is also used to install the certificate the first time, in order to validate that it is setup correctly. 
 
-You can create a service principal in many different ways, we will just show how to do it manually through the portal. If you want to do it with PowerShell I recommend this article and their script: http://blogs.msdn.com/b/visualstudioalm/archive/2015/10/04/automating-azure-resource-group-deployment-using-a-service-principal-in-visual-studio-online-build-release-management.aspx 
+You can create a service principal in many different ways, we will just show how to do it manually through the portal. 
+
+###Create Service Principal Through PowerShell
+If you want to do it with PowerShell I recommend this article and their script: http://blogs.msdn.com/b/visualstudioalm/archive/2015/10/04/automating-azure-resource-group-deployment-using-a-service-principal-in-visual-studio-online-build-release-management.aspx 
 
 ###Create Service Principal Through the Portal
 
