@@ -23,72 +23,51 @@ If you want to do it with PowerShell I recommend this article and their script: 
 
 ###Create Service Principal Through the Portal
 
-1. Login to your Azure Account through the [classic portal](https://manage.windowsazure.com/).
+1. Login to your Azure Account through the [current portal](https://portal.azure.com/).
 
 2. Select **Active Directory** from the left pane.
 
-     ![](https://github.com/Azure/azure-content/raw/master/articles/media/resource-group-create-service-principal-portal/active-directory.png)
+![azure ad](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/azure-ad.png)    
 
 3. Select the directory that you want to use for creating the new application.
 
-     ![](https://github.com/Azure/azure-content/raw/master/articles/media/resource-group-create-service-principal-portal/active-directory-details.png)
+![azure ad](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/azure-ad-switch-directory.png)
 
-3. To view the applications in your directory, click on **Applications**.
+3. To view the applications in your directory, click on **App Registrations**.
 
-     ![](https://github.com/Azure/azure-content/blob/master/articles/media/resource-group-create-service-principal-portal/view-applications.png)
+![azure ad](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/app-registrations.png)
 
-4. If you haven't created an application in that directory before you should see something similar to following image. Click on **ADD AN APPLICATION**
+4. If you haven't created an application in that directory before you should see something similar to following image. Click on **ADD**
 
-     ![](https://github.com/Azure/azure-content/blob/master/articles/media/resource-group-create-service-principal-portal/create-application.png)
+![azure ad](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/app-registrations-add.png)
 
-     Or, click **Add** in the bottom pane.
+6. Fill in name of the application, this will also become the name of the service principal, and select **WEB APP/API** and click the next button. For **SIGN-ON URL**, provide the URI to a web-site that describes your application. The existence of the web-site is not validated. You can use the url to the web app you want SSL on. Click **Create**
 
-     ![](https://github.com/Azure/azure-content/raw/master/articles/media/resource-group-create-service-principal-portal/add-icon.png)
-
-5. Select the type of application you would like to create. Select and application my organization is developing
-
-     ![](https://github.com/Azure/azure-content/blob/master/articles/media/resource-group-create-service-principal-portal/what-do-you-want-to-do.png)
-
-6. Fill in name of the application, this will also become the name of the service principal, and select **WEB APPLICATION AND/OR WEB API** and click the next button.
-
-     ![name application](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-service-principal.PNG)
-
-7. Fill in the properties for your app. For **SIGN-ON URL**, provide the URI to a web-site that describes your application. The existence of the web-site is not validated. You can use the url to the web app you want SSL on. 
-For **APP ID URI**, provide the URI that identifies your application. The uniqueness or existence of the endpoint is not validated.
-
-     ![application properties](https://github.com/Azure/azure-content/blob/master/articles/media/resource-group-create-service-principal-portal/app-properties.png)
+     ![name application](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/app-registration-create.png)
 
 You have created your application which also creates a service principal for you.
 
-## Get client id 
+## Get client id + secret
 
-The service principal is uniquely identified by its client id to get that, select the **Configure** tab and copy the **CLIENT ID**.
+The service principal is uniquely identified by its client id/application id to get that, select the newly created application 
   
-   ![client id](https://github.com/Azure/azure-content/raw/master/articles/media/resource-group-create-service-principal-portal/client-id.png)
+  ![name application](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/app-registration-registered-app.png)
 
 ## Create an client secret
 
 To setup the credentials for the service principal we must create a key for the application.
 
-1. Click on the **Configure** tab to configure your application's key (the service principal password).
+1. Click on the **All settings** and click **Keys** to setup a new key for your application (the service principal password).
 
-     ![configure application](https://github.com/Azure/azure-content/raw/master/articles/media/resource-group-create-service-principal-portal/application-configure.png)
+     ![create key](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/create-key.png)
 
-2. Scroll down to the **Keys** section and select how long you would like your password to be valid.
+2. Give the new key a description, select a duration and hit **Save**, after saving the client secret will show up in the value column. Save that for later, **You will not be able to retrieve the key later so you will want to copy it now.** 
 
-     ![keys](https://github.com/Azure/azure-content/raw/master/articles/media/resource-group-create-service-principal-portal/create-key.png)
-
-3. Select **Save** to create your key.
-
-     ![save](https://github.com/Azure/azure-content/raw/master/articles/media/resource-group-create-service-principal-portal/save-icon.png)
-
-     The saved key is displayed and you can copy it. **You will not be able to retrieve the key later so you will want to copy it now.**
-
-     ![saved key](https://github.com/Azure/azure-content/raw/master/articles/media/resource-group-create-service-principal-portal/save-key.png)
+![save key](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/save-key.png)
 
 Your application is now ready and the service principal created on your tenant. When signing in as a service principal be sure to use:
 
-* **CLIENT ID** - as your user name.
+* **Application ID/CLIENT ID** - as your user name.
 * **KEY** - as your client secret/password.
 
 ##Grant permissions to the Service Principal
