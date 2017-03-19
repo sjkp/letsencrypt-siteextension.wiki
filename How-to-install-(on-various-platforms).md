@@ -13,4 +13,4 @@ See: https://github.com/akuryan/LetsEncrypt.Umbraco
 See: https://github.com/sjkp/letsencrypt-siteextension/wiki/Troubleshoot#using-the-site-extensions-with-ghost-blog
 
 # Laravel 
-See @rafael-franca issue and solution here https://github.com/sjkp/letsencrypt-siteextension/issues/113
+See @rafael-franca's issue and solution here https://github.com/sjkp/letsencrypt-siteextension/issues/113
