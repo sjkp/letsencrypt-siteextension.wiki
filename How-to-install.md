@@ -1,27 +1,27 @@
-#How to install and setup Let's Encrypt on Azure Web Apps
+# How to install and setup Let's Encrypt on Azure Web Apps
 
 I have tried to make installation of Let's encrypt certificate as easy as possible, it is however still a process with several steps (you can skip the steps you are familiar with)
 
-* [Azure App Services Environment Setup](#azure-app-services-environment-setup)
+* [Azure App Services Setup](#azure-app-services-environment-setup)
 * [Create a Service Principal](#create-a-service-principal)
 * [Grant permissions to the Service Principal](#grant-permissions-to-the-service-principal)
 * Install the Lets Encrypt Site Extension
 * [Configure the Site Extension](#configure-the-site-extension)
 
-##Azure App Services Environment Setup
-I'm not gonna go into details on how to create a App Service Environment in Azure, as there are several ways to do so. But I want to point out one important thing. **You need to know if you have the App Hosting Plan in the same resource group as the App Service or you have separate resource groups for the App Service and the App Hosting Plan.** 
+## Azure App Services Setup
+I'm not gonna go into details on how to create a App Service in Azure, as there are several ways to do so. But I want to point out one important thing. **You need to know if you have the App Hosting Plan in the same resource group as the App Service or you have separate resource groups for the App Service and the App Hosting Plan.** 
 
 This is important, because certificates are installed on the App Hosting Plan but the hostnames are setup on the App Service so the extension needs access to both resource groups if you have it setup in different resource groups. 
 
-##Create a Service Principal 
+## Create a Service Principal 
 A service principal is a Azure AD entry that can be used for unattended access to Azure resources. You can consider it  service account. You need a service principal with Access to your Resource Group(s) in order for the Let's Encrypt site extension to renew your certificate without manual involvement once they expire. The service principal is also used to install the certificate the first time, in order to validate that it is setup correctly. 
 
 You can create a service principal in many different ways, we will just show how to do it manually through the portal. 
 
-###Create Service Principal Through PowerShell
+### Create Service Principal Through PowerShell
 If you want to do it with PowerShell I recommend this article and their script: http://blogs.msdn.com/b/visualstudioalm/archive/2015/10/04/automating-azure-resource-group-deployment-using-a-service-principal-in-visual-studio-online-build-release-management.aspx 
 
-###Create Service Principal Through the Portal
+### Create Service Principal Through the Portal
 
 1. Login to your Azure Account through the [current portal](https://portal.azure.com/).
 
@@ -70,7 +70,7 @@ Your application is now ready and the service principal created on your tenant. 
 * **Application ID/CLIENT ID** - as your user name.
 * **KEY** - as your client secret/password.
 
-##Grant permissions to the Service Principal
+## Grant permissions to the Service Principal
 Once the service principal has been created it needs "Contribute" Access to the resource group(s) that contains the App Service Plan and the App Service. **If they are in separate resource groups it is important to grant access to both.**
 
 You can use the new [azure portal](https://portal.azure.com) to grant access to the service principal.
@@ -85,8 +85,8 @@ You can use the new [azure portal](https://portal.azure.com) to grant access to 
 ![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-find-the-serviceprincipal.PNG)
 
 
-##Configure the Site Extension
-###Step 1
+## Configure the Site Extension
+### Step 1
 With the prerequisites done we can finally get to configure the Site Extension and get SSL certificates for our site. 
 
 The first page of the site contains the following fields that must be provided by you. You can either fill them out from the site extension or you can set the properties as app settings. 
@@ -104,7 +104,7 @@ The first page of the site contains the following fields that must be provided b
 
 Once these settings have been filled out click next. 
 
-###Step 2 - Verify Hostnames 
+### Step 2 - Verify Hostnames 
 Before you can request a Let's Encrypt certificate for the web app, you need to register a custom domain name. This screen shows you already registered names, if you don't have any custom domain names registered you will see the following error.
 ![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-site-extension-view3.PNG) 
 
@@ -116,7 +116,7 @@ Once a domain name is registered you should see something similar to this
 
 Now click next.
 
-###Step - Request and install certificate
+### Step - Request and install certificate
 
 On the final screen you select which hostname(s) you want to request certificates for. You also have to provide an email address so, Let's Encrypt can get in touch with you. If you are doing testing you can request the certificate from the staging environment (this will be self-signed certs). In the production environment you can only do 5 certificate requests per week, per domain. 
 
