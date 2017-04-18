@@ -1,4 +1,4 @@
-#How to debug
+# How to debug
 If you experience problems with the site-extension you can enable Application Logging
 ![Enable Applicatoin Logging](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/troubleshoot-enable-diagnostic-logging.PNG)
 
@@ -7,7 +7,7 @@ When Application logging has been enabled you will be able to see the logs in th
 
 Or you can browse the log files in D:\home\LogFiles\SiteExtensions\letsencrypt using the Kudu portal. 
 
-##A failed installation 
+## A failed installation 
 If the installation of the certificates fail on the challenge response, the error could look like this
 ```
 
@@ -52,7 +52,7 @@ Getting AcmeServerDirectory
    at LetsEncrypt.SiteExtension.Core.CertificateManager.RequestAndInstallInternal(Target target) in c:\Projects\LetsEncrypt-SiteExtension\LetsEncrypt-SiteExtension\LetsEncrypt.SiteExtension.Core\CertificateManager.cs:line 222
 ```
 
-##Successful installation
+## Successful installation
 A successful installation could look like this
 ```
 2016-03-22T19:59:24  No new trace in the past 1 min(s).
