@@ -1,4 +1,4 @@
-#Troubleshoot
+# Troubleshoot
 
 ## The extension doesn't work in 64 bit mode
 The extension now supports 64 bit environments, be sure to pick the right site extension, the one with x64 in the name. 
@@ -17,10 +17,10 @@ Is DNS working for your site? The challenge file should be accessible via the DN
 ## The web jobs does nothing
 The web jobs are only supposed to do something under two circumstances.
 *  **SetupHostNameAndCertificate:** The extension was just installed and all app settings are correctly setup, then the web job should setup the hostname and request a cerficate for it. After the first run a file with the run date will be written to blob storage in letsencrypt/firstrun.job - delete this file if you want to run the job again.
-* **RenewCertificate:** The existing certificate is about to expire, the continues running web job will 14 days in advance request and install a new certificate. 
+* **RenewCertificate:** The existing certificate is about to expire, the continues running web job will 22 days in advance request and install a new certificate. 
 D:\home\SiteExtensions\letsencrypt\config
 
-##Using the Site Extensions with Ghost Blog
+## Using the Site Extensions with Ghost Blog
 If you are running a ghost blog on Azure Web Apps, Let's Encrypt will not be able to browse the challenge file under well-known. To fix that you can add the following redirect rule to the web.config
 
 ```
@@ -34,5 +34,5 @@ If you are running a ghost blog on Azure Web Apps, Let's Encrypt will not be abl
  </rule>
 ```
 
-##Lets Encrypts Servers doesn't answer
+## Lets Encrypts Servers doesn't answer
 https://letsencrypt.status.io/ 
