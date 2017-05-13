@@ -13,6 +13,16 @@ I'm not gonna go into details on how to create a App Service in Azure, as there 
 
 This is important, because certificates are installed on the App Hosting Plan but the hostnames are setup on the App Service so the extension needs access to both resource groups if you have it setup in different resource groups. 
 
+### Azure Web Jobs
+Another important aspect of the Azure App Service setup procedure is that you need to configure the following to Connection strings for the Web Job to function properly. The web job is responsible for renewing the certificate once it expires every 3 months. 
+
+You need to add the following two Connection strings
+`AzureWebJobsDashboard` and `AzureWebJobsStorage`
+
+Both of these should be set to an Azure Storage Account connection string, e.g. `DefaultEndpointsProtocol=https;AccountName=[myaccount];AccountKey=[mykey];`
+Besure that the connection string doesn't end with `EndpointSuffix=core.windows.net` as the extension will not work then. 
+
+
 ## Create a Service Principal 
 A service principal is a Azure AD entry that can be used for unattended access to Azure resources. You can consider it  service account. You need a service principal with Access to your Resource Group(s) in order for the Let's Encrypt site extension to renew your certificate without manual involvement once they expire. The service principal is also used to install the certificate the first time, in order to validate that it is setup correctly. 
 
