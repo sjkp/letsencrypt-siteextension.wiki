@@ -19,6 +19,8 @@ Please note that proxies are a preview feature and you have to enable it, for it
 
 Next we need to create a function named `letsencrypt` that will respond with the challenge code. 
 
+## C# 
+
 Create a function using the HttpTrigger-CSharp template, and name it `letsencrypt` be sure to select anonymous authentication.  
 
 Once created paste the following as the functions body
@@ -42,4 +44,43 @@ We need to configure the function to create the code parameter from the request 
 
 With the setup, you can use the site-extension as if the function app was any other web app. 
 
+## Node.js 
+If you write you functions in node @manuel-guilbault have written a function implementation that you can use
 
+```
+const fs = require('fs');
+
+module.exports = function(context, request) {
+  const responseFilePath = `D:\\home\\site\\wwwroot\\.well-known\\acme-challenge\\${context.bindingData.code}`;
+
+  context.log(`Checking for ACME challenge response at '${responseFilePath}'...`);
+
+  fs.exists(responseFilePath, (exists) => {
+    if (!exists) {
+      context.log(`ACME challenge response file '${responseFilePath}' not found.`);
+      context.done(null, {
+        status: 404,
+        headers: { "Content-Type": "text/plain" },
+        body: 'ACME challenge response not found.'
+      });
+      return;
+    }
+
+    context.log(`ACME challenge response file '${responseFilePath}' found. Reading file...`);
+    fs.readFile(responseFilePath, (error, data) => {
+      if (error) {
+        context.log.error(`An error occured while reading file '${responseFilePath}'.`, error);
+        context.done(null, { status: 500 });
+        return;
+      }
+
+      context.log(`ACME challenge response file '${responseFilePath}' read successfully.`);
+      context.done(null, {
+        status: 200,
+        headers: { "Content-Type": "text/plain" },
+        body: data
+      });
+    });
+  });
+};
+```
