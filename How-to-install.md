@@ -20,8 +20,6 @@ You need to add the following two Connection strings
 `AzureWebJobsDashboard` and `AzureWebJobsStorage`
 
 Both of these should be set to an Azure Storage Account connection string, e.g. `DefaultEndpointsProtocol=https;AccountName=[myaccount];AccountKey=[mykey];`
-Besure that the connection string doesn't end with `EndpointSuffix=core.windows.net` as the extension will not work then. 
-
 
 ## Create a Service Principal 
 A service principal is a Azure AD entry that can be used for unattended access to Azure resources. You can consider it  service account. You need a service principal with Access to your Resource Group(s) in order for the Let's Encrypt site extension to renew your certificate without manual involvement once they expire. The service principal is also used to install the certificate the first time, in order to validate that it is setup correctly. 
