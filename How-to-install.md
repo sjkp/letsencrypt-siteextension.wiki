@@ -5,7 +5,7 @@ I have tried to make installation of Let's encrypt certificate as easy as possib
 * [Azure App Services Setup](#azure-app-services-environment-setup)
 * [Create a Service Principal](#create-a-service-principal)
 * [Grant permissions to the Service Principal](#grant-permissions-to-the-service-principal)
-* Install the Lets Encrypt Site Extension
+* [Install the Lets Encrypt Site Extension](#Install-the-Lets-Encrypt-Site-Extension)
 * [Configure the Site Extension](#configure-the-site-extension)
 
 ## Azure App Services Setup
@@ -92,6 +92,11 @@ You can use the new [azure portal](https://portal.azure.com) to grant access to 
 3. Now add the service principal user you created earlier to the role, you can find the service principal by searching for the Application Name you used in step 7 of creating the Service Principal. 
 ![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/letsencrypt-find-the-serviceprincipal.PNG)
 
+## Install the Lets Encrypt Site Extension 
+To install the site extension you have to use the portal.azure.com (as of May 2018, it is buggy if you try to install it from the KUDU site)
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/extension-installation-1.PNG)
+
+![](https://raw.githubusercontent.com/sjkp/letsencrypt-siteextension/master/media/extension-installation-2.PNG)
 
 ## Configure the Site Extension
 ### Step 1
