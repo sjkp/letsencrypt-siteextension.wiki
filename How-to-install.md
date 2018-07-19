@@ -81,6 +81,8 @@ Your application is now ready and the service principal created on your tenant. 
 ## Grant permissions to the Service Principal
 Once the service principal has been created it needs "Contribute" Access to the resource group(s) that contains the App Service Plan and the App Service. **If they are in separate resource groups it is important to grant access to both.**
 
+**NOTE You must grant access at the resource group or subscription level, if you just grant access to the app service the extension will not be able to install the certificate and it will fail**
+
 You can use the new [azure portal](https://portal.azure.com) to grant access to the service principal.
  
 1. In the portal find the resource group for you App Service and App Service Plan, click the Access button
