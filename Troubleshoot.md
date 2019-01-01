@@ -10,6 +10,8 @@ server to serve the file, but if you are e.g. using Java/PHP/ASP.Net core node.j
 * The challenge file is browsable, but I still don't get any certificates
 Is DNS working for your site? The challenge file should be accessible via the DNS name you are requesting a SSL certificate for. 
 
+* If certificate is generated but fails to install with a "Cannot use SNI SSL with this plan" error, check that the Web App is scaled up to an App Service Plan that supports SNI SSL (at least B1)
+
 ## The web jobs does nothing
 The web jobs are only supposed to do something under two circumstances.
 *  **SetupHostNameAndCertificate:** The extension was just installed and all app settings are correctly setup, then the web job should setup the hostname and request a cerficate for it. After the first run a file with the run date will be written to blob storage in letsencrypt/firstrun.job - delete this file if you want to run the job again.
