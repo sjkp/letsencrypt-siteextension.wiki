@@ -77,7 +77,7 @@ To setup the credentials for the service principal we must create a key for the 
 
 Your application is now ready and the service principal created on your tenant. When signing in as a service principal be sure to use:
 
-* **Application ID/CLIENT ID** - as your user name.
+* **Application ID/CLIENT ID** - as your user name (note: This is the Id of the Azure Application you created, not the descriptive name of the key, that name is only for information).
 * **KEY** - as your client secret/password.
 
 ## Grant permissions to the Service Principal
